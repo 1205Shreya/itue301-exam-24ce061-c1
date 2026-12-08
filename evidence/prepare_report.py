@@ -64,7 +64,8 @@ table.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#163
 story.append(table)
 story.append(Spacer(1, 12))
 p('The working agent tools are split into a separate 3.36 kB chunk. Lazy loading reduces the main JavaScript bundle by 1.96 kB; the agent chunk downloads when the route opens.')
-p('Cache timing', 'Heading2')
+story.append(PageBreak())
+p('Cache timing', 'Heading1')
 if not postman_times:
     p('Three Postman MISS/HIT timing pairs and averages are still required. No unmeasured values are reported. A HIT avoids the MongoDB query; actual results may vary with network latency.')
 else:
