@@ -35,6 +35,9 @@ async function check() {
     assert.equal((await request('/hubs/507f1f77bcf86cd799439011', 'PATCH', token)).status, 403);
     assert.equal((await request('/parcels', 'POST', token, { destinationCity: '', weightKg: 2, serviceType: 'express' })).status, 400);
     assert.equal((await request('/parcels', 'POST', token, { destinationCity: 'Anand', weightKg: '2', serviceType: 'express' })).status, 400);
+    assert.equal((await request('/parcels', 'POST', token)).status, 400);
+    assert.equal((await request('/auth/register', 'POST')).status, 400);
+    assert.equal((await request('/auth/login', 'POST')).status, 400);
     const response = await request('/missing', 'GET');
     assert.equal(response.status, 404);
     assert.deepEqual(await response.json(), { success: false, message: 'Route not found' });

@@ -69,6 +69,9 @@ AWF_Practical_Exam/
     events/parcelEvents.js      custom shared EventEmitter
     listeners/notificationListener.js   two-second simulated SMS
   evidence/                     build logs, check results and report checklist
+    SwiftParcel.postman_collection.json   importable requests without credentials
+    prepare_report.py           rebuilds PDF after real screenshots are added
+  output/pdf/24ce061_SetA_Report.pdf       evidence report (draft until complete)
 ```
 
 Private `.env`, `node_modules`, `frontend/dist` and `tmp` are ignored by Git.
@@ -254,6 +257,12 @@ Replace the example hub ID with an actual ID from GET /hubs.
 Status body: `{"status":"in-transit"}`. Cancel and hub toggle need no body.
 `:id` is the MongoDB `_id`, not the customer-facing tracking ID.
 
+In Postman choose Import and select `evidence/SwiftParcel.postman_collection.json`.
+Set its email/password and agentEmail/agentPassword variables locally. Run register,
+customer login and GET hubs first. The collection saves token, hubId and parcelId
+automatically from responses. Register the agent separately and promote it directly
+in Atlas before agent login. Do not export configured passwords or tokens to Git.
+
 Codes: 200 success; 201 created; 400 invalid data/ID/status; 401 invalid/missing/expired
 token; 403 forbidden; 404 missing resource; 409 duplicate email; 500 unexpected error.
 Errors return `{ "success": false, "message": "..." }`; schema errors add an `errors` list.
@@ -400,3 +409,16 @@ event-loop delay, index/populate and why the tiny lazy panel increased main bund
 Existing repository: `itue301-exam--24ce061---c1-`. The exact paper pattern would
 produce `itue301-exam-24ce061-c1`; rename before submission. Code does not depend on its name.
 No Docker, AI API or GitHub Actions requirement appears in Set A, so none was added.
+
+The current PDF is clearly marked as a draft. Save genuine screenshots using the
+filenames in `evidence/REPORT-CHECKLIST.txt` / `prepare_report.py`, then rebuild it
+with a Python installation containing reportlab:
+
+```powershell
+python -m pip install reportlab
+python evidence/prepare_report.py
+```
+
+Run these from the project root. The first installs the PDF library; the second
+creates the named report and a clean Postman collection. Review every PDF page
+before submission. A report with pending evidence is not a completed submission.

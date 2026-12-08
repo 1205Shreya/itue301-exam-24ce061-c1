@@ -1,5 +1,5 @@
 module.exports = function validateParcel(req, res, next) {
-  const { destinationCity, weightKg, serviceType } = req.body;
+  const { destinationCity, weightKg, serviceType } = req.body || {};
   if (typeof destinationCity !== 'string' || !destinationCity.trim() ||
       typeof weightKg !== 'number' || !Number.isFinite(weightKg) ||
       weightKg < 0.1 || weightKg > 30 ||

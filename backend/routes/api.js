@@ -18,7 +18,7 @@ function publicCustomer(customer) {
 }
 
 router.post('/auth/register', async function (req, res) {
-  const { name, email, password, phone } = req.body;
+  const { name, email, password, phone } = req.body || {};
   if (typeof password !== 'string' || password.length < 6 || typeof email !== 'string' || !email.includes('@')) {
     return res.status(400).json({ success: false, message: 'Valid email and password of at least 6 characters required' });
   }
@@ -28,11 +28,12 @@ router.post('/auth/register', async function (req, res) {
 });
 
 router.post('/auth/login', async function (req, res) {
-  if (typeof req.body.email !== 'string' || typeof req.body.password !== 'string') {
+  const { email, password } = req.body || {};
+  if (typeof email !== 'string' || typeof password !== 'string') {
     return res.status(400).json({ success: false, message: 'Email and password required' });
   }
-  const customer = await Customer.findOne({ email: req.body.email.trim().toLowerCase() }).select('+password');
-  if (!customer || !await bcrypt.compare(req.body.password, customer.password)) {
+  const customer = await Customer.findOne({ email: email.trim().toLowerCase() }).select('+password');
+  if (!customer || !await bcrypt.compare(password, customer.password)) {
     return res.status(401).json({ success: false, message: 'Incorrect email or password' });
   }
   const token = jwt.sign({ id: customer._id, role: customer.role }, process.env.JWT_SECRET, { expiresIn: '1h' });
@@ -92,13 +93,14 @@ router.patch('/parcels/:id/cancel', authGuard, async function (req, res) {
 });
 
 router.patch('/parcels/:id/status', authGuard, authorize('agent'), async function (req, res) {
+  const { status } = req.body || {};
   const parcel = await Parcel.findById(req.params.id);
   if (!parcel) return res.status(404).json({ success: false, message: 'Parcel not found' });
   const current = FLOW.indexOf(parcel.status);
-  if (current < 0 || current === FLOW.length - 1 || req.body.status !== FLOW[current + 1]) {
+  if (current < 0 || current === FLOW.length - 1 || status !== FLOW[current + 1]) {
     return res.status(400).json({ success: false, message: 'Move forward exactly one status at a time' });
   }
-  const updated = await Parcel.findOneAndUpdate({ _id: parcel._id, status: parcel.status }, { status: req.body.status }, { new: true, runValidators: true });
+  const updated = await Parcel.findOneAndUpdate({ _id: parcel._id, status: parcel.status }, { status }, { new: true, runValidators: true });
   if (!updated) return res.status(400).json({ success: false, message: 'Parcel status changed. Refresh and try again.' });
   res.json({ success: true, parcel: updated });
 });
