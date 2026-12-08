@@ -1,0 +1,16 @@
+24ce061_SetA_Report.pdf - required evidence
+
+Capture actual results after configuring Atlas and seeding hubs:
+1. MyParcels with cards, coloured badges and filter.
+2. Postman POST /api/v1/parcels returning 201.
+3. Postman duplicate-email 409 or validation 400.
+4. Build output showing separate AgentPanel chunk.
+5. Production DevTools Network on Slow 3G; AgentPanel loads on /agent.
+6. Postman X-Cache MISS then HIT response headers.
+7. Console POST response appears before NOTIFY done.
+8. Atlas/Compass showing a saved Parcel document.
+
+Hide passwords, connection strings, secrets and Bearer tokens in screenshots.
+Add three real MISS/HIT timings and averages to README.md.
+Check public repository naming, final SHA and faculty Form submission.
+Do not submit an incomplete report as if every requirement had been verified.

@@ -1,0 +1,10 @@
+◇ injected env (2) from .env // tip: ⌘ override existing { override: true }
+[GET] [/api/v1/parcels/my] [401] [13.53 ms]
+[GET] [/api/v1/parcels/my] [401] [1.17 ms]
+[GET] [/api/v1/parcels/my] [401] [5.01 ms]
+[PATCH] [/api/v1/hubs/507f1f77bcf86cd799439011] [403] [44.65 ms]
+[POST] [/api/v1/parcels] [400] [2.47 ms]
+[POST] [/api/v1/parcels] [400] [1.63 ms]
+[GET] [/api/v1/missing] [404] [1.52 ms]
+PASS: schema rules, collection names, compound index, bcrypt, JWT rejection, role guard, validation before database and JSON 404.
+Database CRUD, timing and browser checks are separate; this check does not claim to test them.
