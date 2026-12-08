@@ -83,8 +83,8 @@ Login is kept in memory for simplicity; refreshing the page requires login again
    To download the source, run these commands in order, waiting for each to finish:
 
    ```powershell
-   git clone https://github.com/1205Shreya/itue301-exam--24ce061---c1-.git
-   cd itue301-exam--24ce061---c1-
+   git clone https://github.com/1205Shreya/itue301-exam-24ce061-c1.git
+   cd itue301-exam-24ce061-c1
    ```
 
    `git clone` downloads the project; `cd` enters it. Skip cloning if you already
@@ -327,6 +327,25 @@ Interpret the real averages: HIT avoids MongoDB, although network variation can
 hide the gain in small samples. Values remain pending until actually measured.
 Node fetch measurements from `measure.js` are supplementary, not Postman evidence.
 
+The completed live run passed **38 API checks** against Atlas. Supplementary Node
+fetch timings (response body included), captured on 08 December 2026:
+
+| Trial | MISS ms | HIT ms |
+|---|---:|---:|
+| 1 | 55.93 | 9.34 |
+| 2 | 78.63 | 16.79 |
+| 3 | 97.84 | 16.03 |
+| Average | 77.47 | 14.05 |
+
+The measured HIT average was about 82% lower because it avoided the database query.
+This is a small local HTTP sample, not a production benchmark. Raw results are in
+`evidence/api-measurements.json`; full status and notification logs are in
+`evidence/api-integration.txt`. In that log, the first booking returned 201 in
+190.69 ms before its NOTIFY done line approximately two seconds later.
+
+Demonstration credentials are saved locally in `tmp/demo-login.txt` (ignored by Git).
+The generated customer has delivered, cancelled and booked parcels ready to show.
+
 ### Task 5: scaling analysis
 
 Three instances have separate caches; invalidating one leaves others stale.
@@ -383,31 +402,31 @@ event-loop delay, index/populate and why the tiny lazy panel increased main bund
 | Requirement | Where | Test | Status |
 |---|---|---|---|
 | React/Vite, named pages and components | frontend/src | Build and visit routes | Build passed |
-| Six card props, badges, EXPRESS and Cancel callback | ParcelCard.jsx | Book and cancel | Implemented; live data check pending Atlas |
+| Six card props, badges, EXPRESS and Cancel callback | ParcelCard.jsx | Book and cancel | Implemented; browser screenshot to be captured by user |
 | Context, routing, Link and protections | AuthContext, App, components | Logged-out /book; customer /agent | Implemented |
 | Controlled form and derived charge | BookParcelPage | 2 kg express = ₹135 | Implemented |
-| API fetch, loading/error/401, local filter, cancel replacement | MyParcelsPage | Disconnect API; inspect Network | Implemented; live check pending |
+| API fetch, loading/error/401, local filter, cancel replacement | MyParcelsPage | Disconnect API; inspect Network | Live endpoints verified; browser capture pending |
 | Lazy + Suspense, table and separate chunk | App; build logs | Production build/Network | Build verified; screenshot pending |
-| Eight endpoints, bcrypt and JWT 1h | routes/api.js | Postman cases | Middleware/bcrypt checked; CRUD pending |
+| Eight endpoints, bcrypt and JWT 1h | routes/api.js | Postman cases | 38 live API checks passed; Postman screenshots pending |
 | Separate middleware and safe errors | middleware | node check.js | Database-free checks passed |
 | Richardson level | section 10 | Explain level 2 | Complete |
 | Exact collections, schema rules, timestamps/index | models | check.js; Atlas | Schema/index checks passed |
-| Seed 3 hubs including closed one | seed.js | npm run seed | Ready; Atlas run pending |
-| Hub check, server charge, unique tracking ID, 201 | POST parcels | Closed hub; tampered charge | Implemented; live check pending |
-| Owner/booked cancel; forward-only status | PATCH endpoints | Wrong owner/skipped move | Implemented; live check pending |
-| Own parcels sorted/populated | GET parcels/my | Two users; inspect origin fields | Implemented; live check pending |
-| Cache TTL 60, HIT/MISS/invalidation | routes/api.js | GET twice; toggle; GET | Implemented; timing pending |
-| Shared custom emitter, safe separate 2s listener | events/listeners | POST/NOTIFY logs | Implemented; booking evidence pending |
+| Seed 3 hubs including closed one | seed.js | npm run seed | Seeded successfully in Atlas |
+| Hub check, server charge, unique tracking ID, 201 | POST parcels | Closed hub; tampered charge | Live checks passed |
+| Owner/booked cancel; forward-only status | PATCH endpoints | Wrong owner/skipped move | Live checks passed, including delivered terminal state |
+| Own parcels sorted/populated | GET parcels/my | Inspect origin fields | Own-customer query/populate verified |
+| Cache TTL 60, HIT/MISS/invalidation | routes/api.js | GET twice; toggle; GET | HIT/MISS/invalidation verified; Postman timings pending |
+| Shared custom emitter, safe separate 2s listener | events/listeners | POST/NOTIFY logs | Real booking/log order verified; screenshot pending |
 | 3 MISS/HIT Postman times and averages | section 12 | Three measured pairs | Pending real measurements |
 | Scaling analysis | section 12 | Explain shared cache/queue | Complete |
-| Env examples and private secrets | .env.example files, .gitignore | git check-ignore backend/.env | Verified ignored; Atlas URI needed |
+| Env examples and private secrets | .env.example files, .gitignore | git check-ignore backend/.env | Verified ignored; Atlas connection successful |
 | Intermediate commits throughout development | git log | Inspect stage commits | Recorded as work progressed |
-| Public correctly named repo | Existing GitHub repo | Check name/visibility | Name has extra hyphens; review needed |
+| Public correctly named repo | GitHub repo | Check name/visibility | Verified public and renamed to required format |
 | Named PDF with all required screenshots | report checklist | Review against paper | Pending real screenshots |
 | Repo URL, final SHA and faculty Form | Git and faculty Form | Submit before deadline | User submission required |
 
-Existing repository: `itue301-exam--24ce061---c1-`. The exact paper pattern would
-produce `itue301-exam-24ce061-c1`; rename before submission. Code does not depend on its name.
+Public repository: https://github.com/1205Shreya/itue301-exam-24ce061-c1 .
+The extra hyphens were corrected to match the paper's naming format.
 No Docker, AI API or GitHub Actions requirement appears in Set A, so none was added.
 
 The current PDF is clearly marked as a draft. Save genuine screenshots using the

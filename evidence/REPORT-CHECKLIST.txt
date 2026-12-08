@@ -25,3 +25,46 @@ Hide passwords, connection strings, secrets and Bearer tokens in screenshots.
 Add three real MISS/HIT timings and averages to README.md.
 Check public repository naming, final SHA and faculty Form submission.
 Do not submit an incomplete report as if every requirement had been verified.
+
+CURRENT RUNNING APP
+Frontend: http://127.0.0.1:4173
+API: http://localhost:5000/api/v1
+Private demo customer/agent login: ../tmp/demo-login.txt
+The demo customer has delivered, cancelled and booked parcels ready to show.
+
+CAPTURE ORDER
+1. Log in as the demo customer. Open My parcels; keep Status filter visible.
+   Save the screenshot as 01-parcels.png in this evidence folder.
+2. Import SwiftParcel.postman_collection.json into Postman.
+   In collection Variables, set email/password and agentEmail/agentPassword
+   from the local demo-login file. Keep these values local and do not export them.
+3. Run Login customer, Login agent, then List hubs. Response scripts store
+   token, agentToken and hubId automatically.
+4. Run Book parcel. Capture the 201 response (02-booking-201.png).
+   The request sends charge 1 but the response charge must be 135.
+5. Run Invalid ObjectId. Capture 400 (03-validation-error.png).
+6. For each of three trials, run Toggle hub, List hubs (MISS), List hubs (HIT),
+   then Toggle hub again to restore it. Record the displayed Postman ms values.
+   Capture the response Headers with X-Cache: MISS and HIT for files 06 and 07.
+   Average each group by adding its three times and dividing by 3.
+7. From frontend run npm.cmd run build; capture the output showing AgentPanel
+   as a separate file (04-build-chunk.png).
+8. Production preview: log out, open DevTools Network, Disable cache, select
+   Slow 3G, clear the requests and reload /. Then log in as the demo agent.
+   Capture the AgentPanel request appearing only on /agent (05-network-slow3g.png).
+9. Capture backend logs for a new Postman booking: POST 201 must appear before
+   NOTIFY done (08-notification.png). Existing verified logs are in api-integration.txt.
+   For a visible terminal run from project root: cd backend, then node measure.js.
+   It runs its own test server, prints genuine request/notification logs, and exits.
+   This creates new demo records and refreshes tmp/demo-login.txt; it does not
+   conflict with the main API already running on port 5000.
+10. Atlas Data Explorer: database swiftparcel, collection Parcel. Refresh and
+    open a saved document; capture its trackingId, refs, status and charge
+    (09-atlas-parcel.png). Do not show the connection string or credentials.
+
+Hide Authorization headers, passwords and tokens in captures. Keep the JSON
+response and status visible. Save PNG files with the exact names above.
+
+Once all screenshots and Postman times are saved, ask Codex to rebuild/review
+the report and update the Postman timing table before making the final commit.
+You can send the six displayed Postman times in chat: MISS 1/2/3 and HIT 1/2/3.

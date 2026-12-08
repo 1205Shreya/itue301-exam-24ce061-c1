@@ -37,12 +37,17 @@ async function measure() {
     assert.equal(login.customer.role, 'customer');
     assert(!JSON.stringify(login).includes('password'));
     const token = login.token;
+    const payload = require('jsonwebtoken').decode(token);
+    assert.equal(payload.exp - payload.iat, 3600);
+    await call('Wrong password rejected', 'POST', '/auth/login', { email, password: 'incorrect-password' }, '', 401);
     await call('Create agent account as customer first', 'POST', '/auth/register', { name: 'Demo Agent', email: agentEmail, password }, '', 201);
     await Customer.updateOne({ email: agentEmail }, { role: 'agent' });
     const agent = await call('Agent login after direct database promotion', 'POST', '/auth/login', { email: agentEmail, password }, '', 200);
     const hubs = (await call('Initial hubs', 'GET', '/hubs', undefined, '', 200)).hubs;
     const hub = hubs.find(function (item) { return item.isOperational; });
     assert(hub, 'Run npm run seed first');
+    const closedHub = hubs.find(function (item) { return !item.isOperational; });
+    assert(closedHub, 'Seed at least one non-operational hub');
     const timing = [];
     for (let i = 0; i < 3; i++) {
       await call('Toggle to invalidate cache', 'PATCH', '/hubs/' + hub._id, {}, agent.token, 200);
@@ -55,17 +60,26 @@ async function measure() {
       await call('Restore hub', 'PATCH', '/hubs/' + hub._id, {}, agent.token, 200);
     }
     const body = { originHubId: hub._id, destinationCity: 'Vadodara', weightKg: 2, serviceType: 'express', charge: 1 };
+    await call('Closed hub rejected', 'POST', '/parcels', { ...body, originHubId: closedHub._id }, token, 400);
+    await call('Missing hub rejected', 'POST', '/parcels', { ...body, originHubId: '000000000000000000000000' }, token, 400);
+    await call('Invalid weight rejected', 'POST', '/parcels', { ...body, weightKg: 31 }, token, 400);
+    await call('Customer cannot update status', 'PATCH', '/parcels/000000000000000000000000/status', { status: 'in-transit' }, token, 403);
     const booked = (await call('Book 2kg express ignoring client charge', 'POST', '/parcels', body, token, 201)).parcel;
     assert.equal(booked.charge, 135);
     const parcels = await call('My parcels populated', 'GET', '/parcels/my', undefined, token, 200);
     assert(parcels.parcels.some(function (item) { return item.originHubId.name === hub.name; }));
     await call('Skipped status rejected', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'delivered' }, agent.token, 400);
     await call('Advance one step', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'in-transit' }, agent.token, 200);
+    await call('Backward status rejected', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'booked' }, agent.token, 400);
     await call('Cancel after dispatch rejected', 'PATCH', '/parcels/' + booked._id + '/cancel', {}, token, 400);
     const second = (await call('Book cancellable parcel', 'POST', '/parcels', { ...body, serviceType: 'standard' }, token, 201)).parcel;
     await call('Cancel own booked parcel', 'PATCH', '/parcels/' + second._id + '/cancel', {}, token, 200);
     await call('Invalid ObjectId', 'PATCH', '/parcels/not-an-id/cancel', {}, token, 400);
     await call('Another user cannot cancel', 'PATCH', '/parcels/' + booked._id + '/cancel', {}, agent.token, 403);
+    await call('Advance to out-for-delivery', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'out-for-delivery' }, agent.token, 200);
+    await call('Advance to delivered', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'delivered' }, agent.token, 200);
+    await call('Delivered parcel cannot advance', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'booked' }, agent.token, 400);
+    await call('Unknown parcel', 'PATCH', '/parcels/000000000000000000000000/cancel', {}, token, 404);
     await call('Book parcel for browser demonstration', 'POST', '/parcels', body, token, 201);
     fs.mkdirSync(path.join(__dirname, '../evidence'), { recursive: true });
     fs.writeFileSync(path.join(__dirname, '../evidence/api-measurements.json'), JSON.stringify({ source: 'Node fetch HTTP client, not Postman', capturedAt: new Date().toISOString(), results, timing }, null, 2));

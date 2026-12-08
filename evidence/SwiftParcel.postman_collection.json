@@ -148,7 +148,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "if (pm.response.code === 200) { const hub = pm.response.json().hubs.find(h => h.isOperational); if (hub) pm.collectionVariables.set('hubId', hub._id); }"
+              "if (pm.response.code === 200 && !pm.collectionVariables.get('hubId')) { const hub = pm.response.json().hubs.find(h => h.isOperational); if (hub) pm.collectionVariables.set('hubId', hub._id); }"
             ]
           }
         }

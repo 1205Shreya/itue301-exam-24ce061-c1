@@ -1,0 +1,272 @@
+{
+  "source": "Node fetch HTTP client, not Postman",
+  "capturedAt": "2026-12-08T08:35:47.968Z",
+  "results": [
+    {
+      "label": "Register ignores supplied admin role",
+      "status": 201,
+      "cache": null,
+      "ms": 348.57
+    },
+    {
+      "label": "Duplicate email",
+      "status": 409,
+      "cache": null,
+      "ms": 175.88
+    },
+    {
+      "label": "Customer login",
+      "status": 200,
+      "cache": null,
+      "ms": 178.83
+    },
+    {
+      "label": "Wrong password rejected",
+      "status": 401,
+      "cache": null,
+      "ms": 148.36
+    },
+    {
+      "label": "Create agent account as customer first",
+      "status": 201,
+      "cache": null,
+      "ms": 197.09
+    },
+    {
+      "label": "Agent login after direct database promotion",
+      "status": 200,
+      "cache": null,
+      "ms": 143.77
+    },
+    {
+      "label": "Initial hubs",
+      "status": 200,
+      "cache": "MISS",
+      "ms": 75.26
+    },
+    {
+      "label": "Toggle to invalidate cache",
+      "status": 200,
+      "cache": null,
+      "ms": 267.22
+    },
+    {
+      "label": "MISS 1",
+      "status": 200,
+      "cache": "MISS",
+      "ms": 55.93
+    },
+    {
+      "label": "HIT 1",
+      "status": 200,
+      "cache": "HIT",
+      "ms": 9.34
+    },
+    {
+      "label": "Restore hub",
+      "status": 200,
+      "cache": null,
+      "ms": 93.71
+    },
+    {
+      "label": "Toggle to invalidate cache",
+      "status": 200,
+      "cache": null,
+      "ms": 91.75
+    },
+    {
+      "label": "MISS 2",
+      "status": 200,
+      "cache": "MISS",
+      "ms": 78.63
+    },
+    {
+      "label": "HIT 2",
+      "status": 200,
+      "cache": "HIT",
+      "ms": 16.79
+    },
+    {
+      "label": "Restore hub",
+      "status": 200,
+      "cache": null,
+      "ms": 167.12
+    },
+    {
+      "label": "Toggle to invalidate cache",
+      "status": 200,
+      "cache": null,
+      "ms": 113.61
+    },
+    {
+      "label": "MISS 3",
+      "status": 200,
+      "cache": "MISS",
+      "ms": 97.84
+    },
+    {
+      "label": "HIT 3",
+      "status": 200,
+      "cache": "HIT",
+      "ms": 16.03
+    },
+    {
+      "label": "Restore hub",
+      "status": 200,
+      "cache": null,
+      "ms": 100.86
+    },
+    {
+      "label": "Closed hub rejected",
+      "status": 400,
+      "cache": null,
+      "ms": 88.7
+    },
+    {
+      "label": "Missing hub rejected",
+      "status": 400,
+      "cache": null,
+      "ms": 116.53
+    },
+    {
+      "label": "Invalid weight rejected",
+      "status": 400,
+      "cache": null,
+      "ms": 12.09
+    },
+    {
+      "label": "Customer cannot update status",
+      "status": 403,
+      "cache": null,
+      "ms": 6.75
+    },
+    {
+      "label": "Book 2kg express ignoring client charge",
+      "status": 201,
+      "cache": null,
+      "ms": 199.56
+    },
+    {
+      "label": "My parcels populated",
+      "status": 200,
+      "cache": null,
+      "ms": 184.86
+    },
+    {
+      "label": "Skipped status rejected",
+      "status": 400,
+      "cache": null,
+      "ms": 37.59
+    },
+    {
+      "label": "Advance one step",
+      "status": 200,
+      "cache": null,
+      "ms": 165.35
+    },
+    {
+      "label": "Backward status rejected",
+      "status": 400,
+      "cache": null,
+      "ms": 58.9
+    },
+    {
+      "label": "Cancel after dispatch rejected",
+      "status": 400,
+      "cache": null,
+      "ms": 44.4
+    },
+    {
+      "label": "Book cancellable parcel",
+      "status": 201,
+      "cache": null,
+      "ms": 114.58
+    },
+    {
+      "label": "Cancel own booked parcel",
+      "status": 200,
+      "cache": null,
+      "ms": 170.1
+    },
+    {
+      "label": "Invalid ObjectId",
+      "status": 400,
+      "cache": null,
+      "ms": 15.23
+    },
+    {
+      "label": "Another user cannot cancel",
+      "status": 403,
+      "cache": null,
+      "ms": 58.17
+    },
+    {
+      "label": "Advance to out-for-delivery",
+      "status": 200,
+      "cache": null,
+      "ms": 137.43
+    },
+    {
+      "label": "Advance to delivered",
+      "status": 200,
+      "cache": null,
+      "ms": 102.21
+    },
+    {
+      "label": "Delivered parcel cannot advance",
+      "status": 400,
+      "cache": null,
+      "ms": 114.41
+    },
+    {
+      "label": "Unknown parcel",
+      "status": 404,
+      "cache": null,
+      "ms": 82.02
+    },
+    {
+      "label": "Book parcel for browser demonstration",
+      "status": 201,
+      "cache": null,
+      "ms": 140.45
+    }
+  ],
+  "timing": [
+    {
+      "label": "MISS 1",
+      "status": 200,
+      "cache": "MISS",
+      "ms": 55.93
+    },
+    {
+      "label": "HIT 1",
+      "status": 200,
+      "cache": "HIT",
+      "ms": 9.34
+    },
+    {
+      "label": "MISS 2",
+      "status": 200,
+      "cache": "MISS",
+      "ms": 78.63
+    },
+    {
+      "label": "HIT 2",
+      "status": 200,
+      "cache": "HIT",
+      "ms": 16.79
+    },
+    {
+      "label": "MISS 3",
+      "status": 200,
+      "cache": "MISS",
+      "ms": 97.84
+    },
+    {
+      "label": "HIT 3",
+      "status": 200,
+      "cache": "HIT",
+      "ms": 16.03
+    }
+  ]
+}
