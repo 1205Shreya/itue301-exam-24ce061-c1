@@ -1,234 +1,234 @@
 {
   "source": "Node fetch HTTP client, not Postman",
-  "capturedAt": "2026-12-08T08:35:47.968Z",
+  "capturedAt": "2026-12-08T09:13:48.069Z",
   "results": [
     {
       "label": "Register ignores supplied admin role",
       "status": 201,
       "cache": null,
-      "ms": 348.57
+      "ms": 297.93
     },
     {
       "label": "Duplicate email",
       "status": 409,
       "cache": null,
-      "ms": 175.88
+      "ms": 205.08
     },
     {
       "label": "Customer login",
       "status": 200,
       "cache": null,
-      "ms": 178.83
+      "ms": 124.41
     },
     {
       "label": "Wrong password rejected",
       "status": 401,
       "cache": null,
-      "ms": 148.36
+      "ms": 395.51
     },
     {
       "label": "Create agent account as customer first",
       "status": 201,
       "cache": null,
-      "ms": 197.09
+      "ms": 251.79
     },
     {
       "label": "Agent login after direct database promotion",
       "status": 200,
       "cache": null,
-      "ms": 143.77
+      "ms": 152.49
     },
     {
       "label": "Initial hubs",
       "status": 200,
       "cache": "MISS",
-      "ms": 75.26
+      "ms": 165.64
     },
     {
       "label": "Toggle to invalidate cache",
       "status": 200,
       "cache": null,
-      "ms": 267.22
+      "ms": 836.41
     },
     {
       "label": "MISS 1",
       "status": 200,
       "cache": "MISS",
-      "ms": 55.93
+      "ms": 148.09
     },
     {
       "label": "HIT 1",
       "status": 200,
       "cache": "HIT",
-      "ms": 9.34
+      "ms": 7.09
     },
     {
       "label": "Restore hub",
       "status": 200,
       "cache": null,
-      "ms": 93.71
+      "ms": 347.06
     },
     {
       "label": "Toggle to invalidate cache",
       "status": 200,
       "cache": null,
-      "ms": 91.75
+      "ms": 281.2
     },
     {
       "label": "MISS 2",
       "status": 200,
       "cache": "MISS",
-      "ms": 78.63
+      "ms": 275.94
     },
     {
       "label": "HIT 2",
       "status": 200,
       "cache": "HIT",
-      "ms": 16.79
+      "ms": 3.06
     },
     {
       "label": "Restore hub",
       "status": 200,
       "cache": null,
-      "ms": 167.12
+      "ms": 358.94
     },
     {
       "label": "Toggle to invalidate cache",
       "status": 200,
       "cache": null,
-      "ms": 113.61
+      "ms": 572.75
     },
     {
       "label": "MISS 3",
       "status": 200,
       "cache": "MISS",
-      "ms": 97.84
+      "ms": 360.88
     },
     {
       "label": "HIT 3",
       "status": 200,
       "cache": "HIT",
-      "ms": 16.03
+      "ms": 15.05
     },
     {
       "label": "Restore hub",
       "status": 200,
       "cache": null,
-      "ms": 100.86
+      "ms": 278.53
     },
     {
       "label": "Closed hub rejected",
       "status": 400,
       "cache": null,
-      "ms": 88.7
+      "ms": 89.42
     },
     {
       "label": "Missing hub rejected",
       "status": 400,
       "cache": null,
-      "ms": 116.53
+      "ms": 196.8
     },
     {
       "label": "Invalid weight rejected",
       "status": 400,
       "cache": null,
-      "ms": 12.09
+      "ms": 17.93
     },
     {
       "label": "Customer cannot update status",
       "status": 403,
       "cache": null,
-      "ms": 6.75
+      "ms": 15.92
     },
     {
       "label": "Book 2kg express ignoring client charge",
       "status": 201,
       "cache": null,
-      "ms": 199.56
+      "ms": 297.78
     },
     {
       "label": "My parcels populated",
       "status": 200,
       "cache": null,
-      "ms": 184.86
+      "ms": 377.83
     },
     {
       "label": "Skipped status rejected",
       "status": 400,
       "cache": null,
-      "ms": 37.59
+      "ms": 154.19
     },
     {
-      "label": "Advance one step",
+      "label": "Agent advances using visible tracking ID",
       "status": 200,
       "cache": null,
-      "ms": 165.35
+      "ms": 72.81
     },
     {
       "label": "Backward status rejected",
       "status": 400,
       "cache": null,
-      "ms": 58.9
+      "ms": 218.65
     },
     {
       "label": "Cancel after dispatch rejected",
       "status": 400,
       "cache": null,
-      "ms": 44.4
+      "ms": 52.18
     },
     {
       "label": "Book cancellable parcel",
       "status": 201,
       "cache": null,
-      "ms": 114.58
+      "ms": 500.12
     },
     {
       "label": "Cancel own booked parcel",
       "status": 200,
       "cache": null,
-      "ms": 170.1
+      "ms": 115.08
     },
     {
       "label": "Invalid ObjectId",
       "status": 400,
       "cache": null,
-      "ms": 15.23
+      "ms": 7.26
     },
     {
       "label": "Another user cannot cancel",
       "status": 403,
       "cache": null,
-      "ms": 58.17
+      "ms": 99.09
     },
     {
       "label": "Advance to out-for-delivery",
       "status": 200,
       "cache": null,
-      "ms": 137.43
+      "ms": 783.9
     },
     {
       "label": "Advance to delivered",
       "status": 200,
       "cache": null,
-      "ms": 102.21
+      "ms": 382.25
     },
     {
       "label": "Delivered parcel cannot advance",
       "status": 400,
       "cache": null,
-      "ms": 114.41
+      "ms": 206.82
     },
     {
       "label": "Unknown parcel",
       "status": 404,
       "cache": null,
-      "ms": 82.02
+      "ms": 49.74
     },
     {
       "label": "Book parcel for browser demonstration",
       "status": 201,
       "cache": null,
-      "ms": 140.45
+      "ms": 625.87
     }
   ],
   "timing": [
@@ -236,37 +236,37 @@
       "label": "MISS 1",
       "status": 200,
       "cache": "MISS",
-      "ms": 55.93
+      "ms": 148.09
     },
     {
       "label": "HIT 1",
       "status": 200,
       "cache": "HIT",
-      "ms": 9.34
+      "ms": 7.09
     },
     {
       "label": "MISS 2",
       "status": 200,
       "cache": "MISS",
-      "ms": 78.63
+      "ms": 275.94
     },
     {
       "label": "HIT 2",
       "status": 200,
       "cache": "HIT",
-      "ms": 16.79
+      "ms": 3.06
     },
     {
       "label": "MISS 3",
       "status": 200,
       "cache": "MISS",
-      "ms": 97.84
+      "ms": 360.88
     },
     {
       "label": "HIT 3",
       "status": 200,
       "cache": "HIT",
-      "ms": 16.03
+      "ms": 15.05
     }
   ]
 }

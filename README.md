@@ -6,7 +6,7 @@ ITUE301 / Set A / Roll 24ce061 / Batch c1.
 
 Customers register, log in, book parcels and view their own deliveries. Agents update
 parcel status through the API. The system replaces telephone booking and spreadsheet tracking.
-The paper allows an Agent Panel heading and status-update placeholder, so that is what it displays.
+The Agent Panel includes working parcel status updates and hub availability controls.
 The paper says 3 hours; your preparation target is 2 hours.
 
 ## 3. Technologies used
@@ -29,6 +29,7 @@ AWF_Practical_Exam/
   frontend/
     .env.example                API address example
     index.html                  HTML root for React
+    vite.config.js              React plugin and automatic JSX transformation
     package.json                commands and dependencies
     package-lock.json           exact package versions
     src/
@@ -45,7 +46,7 @@ AWF_Practical_Exam/
         LoginPage.jsx           login and registration
         BookParcelPage.jsx      form, live estimate and booking
         MyParcelsPage.jsx       fetch, loading, error, filter and cancel
-        AgentPanel.jsx          agent heading and placeholder
+        AgentPanel.jsx          agent status form and hub availability controls
   backend/
     .env.example                database, JWT secret and port example
     package.json                start and seed commands
@@ -230,6 +231,9 @@ Login is kept in memory for simplicity; refreshing the page requires login again
 14. `parcelEvents.emit()` calls the listener; `setTimeout()` schedules the delayed log.
     Both listener stages catch errors. EventEmitter itself calls listeners synchronously.
 15. `lazy()` imports AgentPanel on demand; Suspense displays `Loading agent tools…`.
+16. AgentPanel's `updateStatus()` submits a tracking ID and the next status.
+    `toggleHub()` calls PATCH and replaces that hub in state. The backend still
+    requires the agent role and rejects skipped or backward status changes.
 
 Charge is `Math.round((50 + 20 * weightKg) * multiplier)`. Multiplier is 1.5 for
 express and 1 for standard. The backend ignores client-supplied charge and status.
@@ -255,7 +259,8 @@ Login body: `{"email":"shreya@example.com","password":"exam-pass-123"}`.
 Booking body: `{"originHubId":"ID_FROM_GET_HUBS","destinationCity":"Vadodara","weightKg":2,"serviceType":"express"}`.
 Replace the example hub ID with an actual ID from GET /hubs.
 Status body: `{"status":"in-transit"}`. Cancel and hub toggle need no body.
-`:id` is the MongoDB `_id`, not the customer-facing tracking ID.
+`:id` is the MongoDB `_id`. The agent status endpoint also accepts the visible
+`SP...` tracking ID so agents can use the same identifier customers see.
 
 In Postman choose Import and select `evidence/SwiftParcel.postman_collection.json`.
 Set its email/password and agentEmail/agentPassword variables locally. Run register,
@@ -300,12 +305,13 @@ status codes are used. Level 3 hypermedia links are not provided.
 
 | Build | Main JS kB | Main gzip kB | AgentPanel chunk |
 |---|---:|---:|---|
-| Before lazy loading | 269.56 | 85.45 | None |
-| After lazy loading | 270.45 | 85.85 | 0.43 kB; gzip 0.27 kB |
+| Before lazy loading | 278.56 | 87.73 | None |
+| After lazy loading | 276.60 | 87.59 | 3.36 kB; gzip 1.33 kB |
 
 Measured on this machine using `npm.cmd run build`; see `evidence/build-before.txt`
-and `evidence/build-after.txt`. The separate panel chunk is real. The loading runtime
-costs more than this tiny panel saves, so main JS increased 0.89 kB.
+and `evidence/build-after.txt`. With the working Agent Panel split into its own
+chunk, the main JavaScript bundle is 1.96 kB smaller. The agent tools download
+when an agent opens that route.
 
 For Network evidence, use the production preview. Open DevTools Network, disable
 cache and select Slow 3G. Initially load `/`: there should be no AgentPanel chunk.
@@ -332,16 +338,16 @@ fetch timings (response body included), captured on 08 December 2026:
 
 | Trial | MISS ms | HIT ms |
 |---|---:|---:|
-| 1 | 55.93 | 9.34 |
-| 2 | 78.63 | 16.79 |
-| 3 | 97.84 | 16.03 |
-| Average | 77.47 | 14.05 |
+| 1 | 148.09 | 7.09 |
+| 2 | 275.94 | 3.06 |
+| 3 | 360.88 | 15.05 |
+| Average | 261.64 | 8.40 |
 
-The measured HIT average was about 82% lower because it avoided the database query.
+The measured HIT average was about 97% lower because it avoided the database query.
 This is a small local HTTP sample, not a production benchmark. Raw results are in
 `evidence/api-measurements.json`; full status and notification logs are in
 `evidence/api-integration.txt`. In that log, the first booking returned 201 in
-190.69 ms before its NOTIFY done line approximately two seconds later.
+283.38 ms before its NOTIFY done line approximately two seconds later.
 
 Demonstration credentials are saved locally in `tmp/demo-login.txt` (ignored by Git).
 The generated customer has delivered, cancelled and booked parcels ready to show.
@@ -363,7 +369,8 @@ Keep API instances stateless, sharing the database, cache, queue and JWT secret.
 5. Cancel a booked card without a page reload.
 6. In Postman show booking 201, duplicate-email 409, missing-token 401,
    wrong-role 403 and skipped-status 400.
-7. Log in as directly promoted agent; advance one step and reject a backward move.
+7. Log in as directly promoted agent. In Agent Panel paste a tracking ID, advance
+   one step and reject a backward move. Toggle a hub and restore it afterward.
 8. Show MISS/HIT, toggle a hub, show next MISS; record three timing pairs.
 9. Show POST response log before NOTIFY done approximately two seconds later.
 10. Show a saved Parcel in Atlas/Compass, including charge and references.
@@ -395,7 +402,7 @@ Hub caching and background notifications demonstrate the performance requirement
 15. **Why Redis/queue at scale?** Shared caching and durable, retryable background work.
 
 Most important: JWT versus role checks, derived/server charge, cache invalidation,
-event-loop delay, index/populate and why the tiny lazy panel increased main bundle size.
+event-loop delay, index/populate and how the agent route downloads a separate bundle.
 
 ## 15. Requirements verification
 

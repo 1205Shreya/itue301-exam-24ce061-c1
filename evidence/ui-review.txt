@@ -1,0 +1,18 @@
+Browser review of redesigned production app - 08 December 2026
+
+Verified in Chrome at http://127.0.0.1:4173:
+- Login page renders the new split layout and parcel illustration.
+- Demo customer login succeeds and opens My parcels.
+- Dashboard receives three real parcels from the API (booked, cancelled, delivered).
+- Cards show tracking ID, destination, weight, service, charge and status.
+- EXPRESS tags and booked-only Cancel controls are visible.
+- Navigation opens the redesigned booking page without reloading the document.
+- Live form values: Anand origin, Vadodara destination, 2 kg, Express.
+- Derived estimated charge updates to INR 135.
+
+The complete 38-case HTTP integration run also passed, including agent status
+updates using the visible tracking ID, hub toggle/cache invalidation, ownership,
+charge tampering, cancellation rules and forward-only status changes.
+
+Required Postman/Network/Atlas screenshots are being collected by the user.
+No screenshot evidence or Postman timings are claimed by this review note.

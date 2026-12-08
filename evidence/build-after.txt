@@ -4,13 +4,11 @@
 
 vite v7.3.8 building client environment for production...
 transforming...
-node_modules/react-router/dist/development/index.mjs (11:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/index.mjs" was ignored.
-node_modules/react-router/dist/development/dom-export.mjs (1:0): Module level directives cause errors when bundled, "use client" in "node_modules/react-router/dist/development/dom-export.mjs" was ignored.
-✓ 46 modules transformed.
+✓ 51 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                       0.36 kB │ gzip:  0.26 kB
-dist/assets/index-CuQRWEQ9.css        1.32 kB │ gzip:  0.65 kB
-dist/assets/AgentPanel-BwCmJK9y.js    0.43 kB │ gzip:  0.27 kB
-dist/assets/index-B-RWriOs.js       270.45 kB │ gzip: 85.85 kB
-✓ built in 1.77s
+dist/assets/index-C0ce3aVK.css       12.78 kB │ gzip:  3.57 kB
+dist/assets/AgentPanel-BIk0nCIq.js    3.36 kB │ gzip:  1.33 kB
+dist/assets/index-C9uaf0Ad.js       276.60 kB │ gzip: 87.59 kB
+✓ built in 1.61s

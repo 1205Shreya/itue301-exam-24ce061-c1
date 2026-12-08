@@ -69,7 +69,7 @@ async function measure() {
     const parcels = await call('My parcels populated', 'GET', '/parcels/my', undefined, token, 200);
     assert(parcels.parcels.some(function (item) { return item.originHubId.name === hub.name; }));
     await call('Skipped status rejected', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'delivered' }, agent.token, 400);
-    await call('Advance one step', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'in-transit' }, agent.token, 200);
+    await call('Agent advances using visible tracking ID', 'PATCH', '/parcels/' + booked.trackingId + '/status', { status: 'in-transit' }, agent.token, 200);
     await call('Backward status rejected', 'PATCH', '/parcels/' + booked._id + '/status', { status: 'booked' }, agent.token, 400);
     await call('Cancel after dispatch rejected', 'PATCH', '/parcels/' + booked._id + '/cancel', {}, token, 400);
     const second = (await call('Book cancellable parcel', 'POST', '/parcels', { ...body, serviceType: 'standard' }, token, 201)).parcel;

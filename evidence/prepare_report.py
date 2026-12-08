@@ -48,7 +48,7 @@ if missing or not postman_times:
     p('DRAFT - REQUIRED EVIDENCE IS INCOMPLETE', 'Heading2')
     p('Do not submit this draft as a completed evidence report. Atlas and live API checks passed; the user is collecting the required screenshots and Postman measurements.')
 p('Implementation', 'Heading1')
-p('React/Vite frontend with login, booking, parcel tracking and a lazy agent page. Express provides eight REST endpoints, JWT authorization, bcrypt hashing, Mongoose validation, a 60-second hub cache and a two-second asynchronous notification simulation.')
+p('React/Vite frontend with login, booking, parcel tracking and a lazy agent page with working status and hub controls. Express provides eight REST endpoints, JWT authorization, bcrypt hashing, Mongoose validation, a 60-second hub cache and a two-second asynchronous notification simulation.')
 p('Verified without a database', 'Heading2')
 p('Production build; separate AgentPanel chunk; schema constraints and exact collection names; compound index; bcrypt; missing/invalid/expired JWT rejection; role guard; input validation before database work; structured 404 responses. Raw results are in evidence/checks.txt.')
 p('Live Atlas verification', 'Heading2')
@@ -56,13 +56,13 @@ p('All 38 live API checks passed: registration ignores supplied roles, duplicate
 p('Actual build measurements', 'Heading2')
 table = Table([
     ['Build', 'Main JS kB', 'Gzip kB', 'Agent chunk kB'],
-    ['Before lazy loading', '269.56', '85.45', 'None'],
-    ['After lazy loading', '270.45', '85.85', '0.43'],
+    ['Before lazy loading', '278.56', '87.73', 'None'],
+    ['After lazy loading', '276.60', '87.59', '3.36'],
 ], colWidths=[180, 85, 80, 110])
 table.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#16334d')), ('TEXTCOLOR', (0, 0), (-1, 0), colors.white), ('GRID', (0, 0), (-1, -1), .5, colors.lightgrey), ('BOTTOMPADDING', (0, 0), (-1, -1), 9), ('TOPPADDING', (0, 0), (-1, -1), 9)]))
 story.append(table)
 story.append(Spacer(1, 12))
-p('The small panel is split into a separate chunk. The lazy-loading runtime increases the main bundle by 0.89 kB; splitting a tiny component does not guarantee a smaller main bundle.')
+p('The working agent tools are split into a separate 3.36 kB chunk. Lazy loading reduces the main JavaScript bundle by 1.96 kB; the agent chunk downloads when the route opens.')
 p('Cache timing', 'Heading2')
 if not postman_times:
     p('Three Postman MISS/HIT timing pairs and averages are still required. No unmeasured values are reported. A HIT avoids the MongoDB query; actual results may vary with network latency.')
@@ -92,7 +92,8 @@ if measurements_path.exists():
     timing_table.setStyle(TableStyle([('GRID', (0, 0), (-1, -1), .5, colors.lightgrey), ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#dfeae7')), ('BOTTOMPADDING', (0, 0), (-1, -1), 7)]))
     story.append(timing_table)
     story.append(Spacer(1, 10))
-    p('The cached average was about 82% lower in this small local HTTP sample. These measurements include the response body and are supplementary to the required Postman timings.')
+    reduction = (1 - (sum(hits) / len(hits)) / (sum(misses) / len(misses))) * 100
+    p(f'The cached average was about {reduction:.0f}% lower in this small local HTTP sample. These measurements include the response body and are supplementary to the required Postman timings.')
 p('Richardson maturity', 'Heading2')
 p('Level 2: resource URLs, HTTP methods and meaningful status codes. No Level 3 hypermedia links are provided.')
 p('Scaling analysis', 'Heading2')
