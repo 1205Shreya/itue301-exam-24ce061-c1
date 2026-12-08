@@ -10,6 +10,17 @@ Capture actual results after configuring Atlas and seeding hubs:
 7. Console POST response appears before NOTIFY done.
 8. Atlas/Compass showing a saved Parcel document.
 
+Screenshot filenames used by prepare_report.py:
+01-parcels.png
+02-booking-201.png
+03-validation-error.png
+04-build-chunk.png
+05-network-slow3g.png
+06-cache-miss.png
+07-cache-hit.png
+08-notification.png
+09-atlas-parcel.png
+
 Hide passwords, connection strings, secrets and Bearer tokens in screenshots.
 Add three real MISS/HIT timings and averages to README.md.
 Check public repository naming, final SHA and faculty Form submission.
