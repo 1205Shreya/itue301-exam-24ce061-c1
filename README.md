@@ -55,6 +55,7 @@ AWF_Practical_Exam/
     seed.js                     three hubs, one initially closed
     check.js                    checks without a database
     measure.js                  real database/API checks and measurements
+    audit.js                    additional isolation, index and error checks
     models/
       Customer.js               customer fields and validation
       Hub.js                    hub fields and pincode validation
@@ -351,6 +352,14 @@ This is a small local HTTP sample, not a production benchmark. Raw results are i
 
 Demonstration credentials are saved locally in `tmp/demo-login.txt` (ignored by Git).
 The generated customer has delivered, cancelled and booked parcels ready to show.
+
+The follow-up PDF audit also passed **25 additional live checks**, covering
+customer isolation, sorting, persisted indexes/timestamps, validation responses,
+weight boundaries, cancellation and cache contents. Run `node audit.js` from
+`backend` to repeat these checks (it creates audit records and restores the hub
+it briefly toggles). Read `evidence/PDF-TASK-AUDIT.txt` for the complete task audit;
+the JSON results are in `evidence/task-audit.json`. Required Postman measurements
+and screenshots remain incomplete and are not replaced by these checks.
 
 ### Task 5: scaling analysis
 

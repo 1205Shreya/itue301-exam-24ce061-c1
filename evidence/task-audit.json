@@ -1,0 +1,106 @@
+{
+  "auditedAt": "2026-12-08T09:31:01.519Z",
+  "source": "Real Atlas queries and HTTP requests; not Postman evidence",
+  "checks": [
+    {
+      "requirement": "Existing customer and directly promoted agent can log in",
+      "passed": true
+    },
+    {
+      "requirement": "Customer password is hidden by default",
+      "passed": true
+    },
+    {
+      "requirement": "Stored password is a bcrypt hash",
+      "passed": true
+    },
+    {
+      "requirement": "At least three seeded hubs, including a closed hub",
+      "passed": true
+    },
+    {
+      "requirement": "At least one operational origin hub",
+      "passed": true
+    },
+    {
+      "requirement": "Minimum weight accepted; supplied status ignored; server charge calculated",
+      "passed": true
+    },
+    {
+      "requirement": "Maximum weight accepted and express rule applied",
+      "passed": true
+    },
+    {
+      "requirement": "Generated tracking IDs differ",
+      "passed": true
+    },
+    {
+      "requirement": "Customer never receives another customer parcel",
+      "passed": true
+    },
+    {
+      "requirement": "Parcels are sorted newest first",
+      "passed": true
+    },
+    {
+      "requirement": "Origin is populated with name and city",
+      "passed": true
+    },
+    {
+      "requirement": "Different customer cannot cancel a booked parcel",
+      "passed": true
+    },
+    {
+      "requirement": "Owner can cancel own booked parcel",
+      "passed": true
+    },
+    {
+      "requirement": "Cancelled parcel cannot advance",
+      "passed": true
+    },
+    {
+      "requirement": "Missing origin hub returns 400",
+      "passed": true
+    },
+    {
+      "requirement": "Weight below minimum returns 400",
+      "passed": true
+    },
+    {
+      "requirement": "Invalid service returns 400",
+      "passed": true
+    },
+    {
+      "requirement": "Mongoose ValidationError maps to 400 with message list",
+      "passed": true
+    },
+    {
+      "requirement": "Validation error response contains no stack trace or hash",
+      "passed": true
+    },
+    {
+      "requirement": "Actual MongoDB compound index exists",
+      "passed": true
+    },
+    {
+      "requirement": "Actual tracking ID unique index exists",
+      "passed": true
+    },
+    {
+      "requirement": "Timestamps are persisted",
+      "passed": true
+    },
+    {
+      "requirement": "Hub toggle invalidates cache and returns changed data",
+      "passed": true
+    },
+    {
+      "requirement": "Second hub GET is HIT with the same data",
+      "passed": true
+    },
+    {
+      "requirement": "Hub was restored",
+      "passed": true
+    }
+  ]
+}

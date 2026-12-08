@@ -1,0 +1,101 @@
+SET A REQUIREMENT AUDIT - 08 December 2026
+Source: C:\Users\Lenovo\Downloads\Set - A.pdf, all seven pages.
+
+VERDICT
+No functional mismatch was found in the inspected application code.
+38 previous live HTTP checks passed; 25 additional live Atlas/HTTP audit checks passed.
+Schema/auth/middleware checks also passed again during this audit.
+The complete submission is NOT finished: required screenshots and Postman timings
+have not been supplied. The named PDF is still a clearly marked draft.
+Passing HTTP tests is not a substitute for the specified Postman evidence.
+
+TASK 1 - IMPLEMENTED
+React/Vite with LoginPage, BookParcelPage, MyParcelsPage and AgentPanel in pages/.
+ParcelCard, NavBar and ProtectedRoute in components/.
+ParcelCard accepts/displays trackingId, destinationCity, weightKg, serviceType,
+status, charge; receives onCancel and calls it with trackingId.
+Colour-map status pills; EXPRESS only for express; Cancel only while booked.
+Router paths /, /book, /my-parcels, /agent match the paper.
+NavBar Link/NavLink navigation avoids document reloads.
+AuthContext contains customer, token, role, login and logout.
+Missing token redirects to /. Wrong agent role redirects to /my-parcels.
+Booking inputs are controlled with useState. The estimate is derived during render.
+Browser review verified the 2 kg express estimate is INR 135.
+
+TASK 2 - CODE AND BUILD MEASUREMENTS IMPLEMENTED; SCREENSHOTS MISSING
+VITE_API_URL supplies backend address; api.js uses fetch and Bearer token.
+MyParcels useEffect retrieves real data and maintains parcels/loading/error states.
+Loading indicator, exact required fetch error message, finally reset and 401 logout.
+All six status filter choices; filter derives from existing array with no new fetch.
+PATCH cancel replaces one item from response, without a full re-fetch.
+Booking POST shows returned tracking ID.
+AgentPanel uses lazy dynamic import, Suspense fallback and agent role protection.
+README before/after main JS table: 278.56 kB versus 276.60 kB.
+Separate production AgentPanel chunk: 3.36 kB.
+MISSING: screenshot of build output and DevTools Network on Slow 3G proving
+the AgentPanel chunk downloads when /agent opens.
+
+TASK 3 - API IMPLEMENTED AND HTTP-TESTED; SPECIFIED CLIENT EVIDENCE PENDING
+All eight exact endpoint patterns exist under /api/v1.
+Register bcrypt-hashes and forces customer; login issues id/role JWT for one hour.
+No password hash is returned; normal model queries exclude it.
+Separate requestLogger, authGuard, authorize and validateParcel middleware files.
+Logger is global and uses finish for final status/elapsed time.
+All protected endpoints use authGuard; role-restricted endpoints use authorize.
+Bad parcel input is rejected before database access.
+JSON 404 and final error handlers; no error stack returned.
+Relevant 200/201/400/401/403/404/409 cases verified; unexpected errors map to 500.
+Agent account is promoted directly in MongoDB; no public promotion endpoint.
+README gives Richardson level 2 and justification.
+MISSING: the paper asks for Postman/Thunder Client testing; existing automated
+HTTP runs use Node fetch, so they do not establish this client-specific requirement.
+
+TASK 4 - DATABASE AND BUSINESS RULES IMPLEMENTED; REPORT SCREENSHOT MISSING
+Exact collections Customer, Hub and Parcel with timestamps.
+Customer required fields, lowercase unique email, hidden password, phone and role enum.
+Hub required name/city, six-digit pincode and default operational flag.
+Parcel required references/trackingId/destination/weight, service/status enums,
+0.1-30 kg limits and non-negative charge.
+Actual MongoDB unique trackingId and compound customerId/createdAt indexes verified.
+At least three hubs are seeded, including one closed hub.
+Missing/closed origin rejected with 400; charge computed on server; client charge
+and status ignored; unique tracking ID generated and parcel persisted with 201.
+Owner-only booked cancellation and exactly-one-step forward status changes verified.
+My-parcels isolation, newest-first sort and origin name/city population verified.
+ValidationError -> 400 plus message list; duplicate key -> 409; CastError -> 400.
+MISSING: required error-response and saved Parcel screenshots in the report.
+
+TASK 5 - CACHE/EVENT CODE AND SUPPLEMENTARY MEASUREMENTS IMPLEMENTED
+node-cache TTL is 60 seconds; hubs:all key; X-Cache MISS/HIT.
+Agent hub toggle deletes cache; next MISS contains changed hub data, then HIT.
+Custom class extends EventEmitter; one shared exported instance.
+After save emits parcel-booked with tracking ID, destination and customer email.
+Separate listener, registered once; two-second setTimeout; timestamped start/done;
+errors caught in listener and delayed callback.
+Real POST 201 log precedes NOTIFY done. No blocking two-second wait in request.
+README scaling answer covers independent caches, shared Redis, lost in-process
+events, durable queue/workers and stateless service instances in five lines.
+MISSING: three MISS and three HIT times measured in Postman, averages and analysis
+using those Postman values; MISS/HIT headers and console screenshots.
+The current Node-fetch timing table is explicitly supplementary, not Postman data.
+
+GENERAL AND SUBMISSION
+Public repository name corrected to itue301-exam-24ce061-c1.
+frontend/backend folders, README, env examples and intermediate commits exist.
+Real env and private demo-login files are ignored and absent from tracked files.
+Backend supports node server.js and npm start; setup/run/Atlas steps are documented.
+PDF draft: output/pdf/24ce061_SetA_Report.pdf.
+Nine screenshot files are still missing; user chose to capture them personally.
+Use REPORT-CHECKLIST.txt for exact capture steps and filenames.
+Final Google Form submission of repository URL + final SHA + completed PDF remains
+the user's responsibility; no faculty Form submission has been made by the agent.
+
+ADDITIONAL AGENT TOOLS
+The paper permits a placeholder AgentPanel. This implementation provides working
+status/hub controls instead. The status API still accepts MongoDB IDs as required
+and additionally accepts visible tracking IDs. All specified protections remain.
+
+LIMITS
+No finite audit proves software perfect. Automated HTTP/schema tests, code review
+and prior browser checks support the functional verdict above. Required Slow 3G,
+Postman and Atlas screenshots have not been inspected because none were provided.

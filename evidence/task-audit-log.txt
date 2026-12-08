@@ -1,0 +1,29 @@
+◇ injected env (3) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[POST] [/api/v1/auth/login] [200] [294.70 ms]
+[POST] [/api/v1/auth/login] [200] [229.97 ms]
+[POST] [/api/v1/auth/register] [201] [687.69 ms]
+[POST] [/api/v1/auth/login] [200] [738.58 ms]
+[GET] [/api/v1/hubs] [200] [51.43 ms]
+[NOTIFY] start 2026-12-08T09:30:55.319Z SP17967222552250e09ff09 Audit City customer1796721218541@example.com
+[POST] [/api/v1/parcels] [201] [291.59 ms]
+[NOTIFY] start 2026-12-08T09:30:55.693Z SP17967222555370eec6287 Audit City customer1796721218541@example.com
+[POST] [/api/v1/parcels] [201] [367.11 ms]
+[NOTIFY] start 2026-12-08T09:30:56.123Z SP1796722255942cb6b3bc1 Audit City audit1796722253512@example.com
+[POST] [/api/v1/parcels] [201] [418.07 ms]
+[GET] [/api/v1/parcels/my] [200] [412.17 ms]
+[PATCH] [/api/v1/parcels/6b17ce4f4d0fa7e127ec5667/cancel] [403] [72.05 ms]
+[PATCH] [/api/v1/parcels/6b17ce4f4d0fa7e127ec5667/cancel] [200] [564.07 ms]
+[NOTIFY] done 2026-12-08T09:30:57.333Z SMS simulated for SP17967222552250e09ff09
+[NOTIFY] done 2026-12-08T09:30:57.706Z SMS simulated for SP17967222555370eec6287
+[PATCH] [/api/v1/parcels/6b17ce4f4d0fa7e127ec5667/status] [400] [598.23 ms]
+[POST] [/api/v1/parcels] [400] [147.78 ms]
+[POST] [/api/v1/parcels] [400] [2.79 ms]
+[POST] [/api/v1/parcels] [400] [2.03 ms]
+[POST] [/api/v1/auth/register] [400] [119.59 ms]
+[NOTIFY] done 2026-12-08T09:30:58.126Z SMS simulated for SP1796722255942cb6b3bc1
+[PATCH] [/api/v1/hubs/6b17c0343fcba267e77a5999] [200] [319.92 ms]
+[GET] [/api/v1/hubs] [200] [145.34 ms]
+[GET] [/api/v1/hubs] [200] [3.88 ms]
+[PATCH] [/api/v1/hubs/6b17c0343fcba267e77a5999] [200] [267.29 ms]
+PASS: 25 additional requirement checks. No Postman or screenshot evidence is claimed.

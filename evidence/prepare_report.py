@@ -53,6 +53,7 @@ p('Verified without a database', 'Heading2')
 p('Production build; separate AgentPanel chunk; schema constraints and exact collection names; compound index; bcrypt; missing/invalid/expired JWT rejection; role guard; input validation before database work; structured 404 responses. Raw results are in evidence/checks.txt.')
 p('Live Atlas verification', 'Heading2')
 p('All 38 live API checks passed: registration ignores supplied roles, duplicate email returns 409, wrong password returns 401, JWT expiry is one hour, seeded hubs exist, cache invalidates, closed/missing hubs and invalid weight are rejected, charge is computed on the server, parcel lookup populates the origin, owner cancellation works, and skipped/backward/terminal status changes are rejected.')
+p('A follow-up audit passed 25 additional live checks for customer data isolation, newest-first ordering, populated hub fields, persisted indexes and timestamps, schema-error responses, weight boundaries, cancellation and cache contents. Detailed results are in evidence/task-audit.json and evidence/PDF-TASK-AUDIT.txt.')
 p('Actual build measurements', 'Heading2')
 table = Table([
     ['Build', 'Main JS kB', 'Gzip kB', 'Agent chunk kB'],

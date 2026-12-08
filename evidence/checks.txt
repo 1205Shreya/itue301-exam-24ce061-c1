@@ -1,13 +1,13 @@
-◇ injected env (2) from .env // tip: ⌘ enable debugging { debug: true }
-[GET] [/api/v1/parcels/my] [401] [5.43 ms]
-[GET] [/api/v1/parcels/my] [401] [1.16 ms]
-[GET] [/api/v1/parcels/my] [401] [2.53 ms]
-[PATCH] [/api/v1/hubs/507f1f77bcf86cd799439011] [403] [25.41 ms]
-[POST] [/api/v1/parcels] [400] [2.65 ms]
-[POST] [/api/v1/parcels] [400] [2.38 ms]
-[POST] [/api/v1/parcels] [400] [2.78 ms]
-[POST] [/api/v1/auth/register] [400] [1.59 ms]
+◇ injected env (2) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+[GET] [/api/v1/parcels/my] [401] [9.19 ms]
+[GET] [/api/v1/parcels/my] [401] [1.53 ms]
+[GET] [/api/v1/parcels/my] [401] [4.14 ms]
+[PATCH] [/api/v1/hubs/507f1f77bcf86cd799439011] [403] [43.42 ms]
+[POST] [/api/v1/parcels] [400] [2.76 ms]
+[POST] [/api/v1/parcels] [400] [1.72 ms]
+[POST] [/api/v1/parcels] [400] [2.20 ms]
+[POST] [/api/v1/auth/register] [400] [1.21 ms]
 [POST] [/api/v1/auth/login] [400] [1.54 ms]
-[GET] [/api/v1/missing] [404] [1.65 ms]
+[GET] [/api/v1/missing] [404] [1.38 ms]
 PASS: schema rules, collection names, compound index, bcrypt, JWT rejection, role guard, validation before database and JSON 404.
 Database CRUD, timing and browser checks are separate; this check does not claim to test them.
