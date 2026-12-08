@@ -94,7 +94,10 @@ router.patch('/parcels/:id/cancel', authGuard, async function (req, res) {
 
 router.patch('/parcels/:id/status', authGuard, authorize('agent'), async function (req, res) {
   const { status } = req.body || {};
-  const parcel = await Parcel.findById(req.params.id);
+  // Agents may paste the visible tracking ID; MongoDB IDs still work for Postman.
+  let parcel;
+  if (req.params.id.startsWith('SP')) parcel = await Parcel.findOne({ trackingId: req.params.id });
+  else parcel = await Parcel.findById(req.params.id);
   if (!parcel) return res.status(404).json({ success: false, message: 'Parcel not found' });
   const current = FLOW.indexOf(parcel.status);
   if (current < 0 || current === FLOW.length - 1 || status !== FLOW[current + 1]) {
